@@ -151,12 +151,16 @@ ERRORS PID::compute(const double& input) {
   this->_output = this->_pTerm + this->_iTerm + this->_dTerm;
   // Maybe needed corrections
   if (this->_output > this->_maxOutput) {
-    this->_iTerm -= this->_output - this->_maxOutput;
     this->_output = this->_maxOutput;
+    if (error > 0) {
+      this->_iTerm -= this->_Ki * error * this->_interval;
+    }
   }
   if (this->_output < this->_minOutput) {
-    this->_iTerm += this->_minOutput - this->_output;
     this->_output = this->_minOutput;
+    if (error < 0) {
+      this->_iTerm -= this->_Ki * error * this->_interval;
+    }
   }
   // Safe new values for next calculation
   this->_lastError  = error;
